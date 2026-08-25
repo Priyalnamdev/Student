@@ -54,15 +54,5 @@ public class StudentController {
         return "data is not found using patch";
     }
 
-    @PutMapping("/{id}")
-    public String put(@PathVariable int id , @RequestBody Student student){
-        Student exist = repo.findById(id).orElse(null);
-        if(exist != null){
-            exist.setName(student.getName());
-            exist.setEmail(student.getEmail());
-            repo.save(exist);
-            return "data is patched";
-        }
-        return "data is not found using put";
-    }
+    
 }
